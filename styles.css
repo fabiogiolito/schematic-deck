@@ -1,6 +1,7 @@
 :root {
   --bg: #FBFAF9;
   --card: #EBE8E2;
+  --card-muted: #D8D3C9;
   --text: #16141f;
   --link: #7360D4;
   --gold: #8D8066;
@@ -8,8 +9,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #16141f;
+    --bg: #000;
     --card: #3D3B35;
+    --card-muted: #4D493F;
     --text: #FBFAF9;
     --link: #AD9EF9;
     --gold: #8D8066;
@@ -85,6 +87,7 @@ body {
   line-height: 1.22;
   font-weight: 600;
   letter-spacing: -0.015em;
+  text-shadow: 1px 1px 24px var(--bg);
 
   @media (max-width: 900px) {
     width: min(92vw, 900px);
@@ -106,10 +109,7 @@ body {
   height: auto;
   aspect-ratio: 3/4;
   background: var(--card);
-
-  &.card--horizontal {
-    aspect-ratio: 16/9;
-  }
+  position: relative;
 
   .background {
     display: block;
@@ -117,11 +117,20 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
-    box-shadow: 0 4px 10px #D8D3C9;
+    box-shadow: 0 4px 10px var(--bg);
     border-radius: 0.5em;
     opacity: 0;
     transition: opacity 250ms ease-in-out;
   }
+
+  &.card--horizontal {
+    aspect-ratio: 16/9;
+
+    .background {
+      opacity: 1;
+    }
+  }
+
 }
 
 .animation {
